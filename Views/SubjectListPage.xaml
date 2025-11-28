@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:StudentRatingMongo.ViewModels"
+             xmlns:models="clr-namespace:StudentRatingMongo.Models"
+             x:Class="StudentRatingMongo.Views.SubjectListPage"
+             x:DataType="viewModels:SubjectListViewModel"
+             Title="Subjects">
+    <Grid>
+        <ListView ItemsSource="{Binding Subjects}"
+                  IsVisible="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:Subject">
+                    <ViewCell>
+                        <Grid Padding="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Label Text="{Binding SubjectName}" />
+                            <Button Grid.Column="1" Text="Edit" CommandParameter="{Binding .}" Clicked="OnEditSubjectClicked" />
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <ActivityIndicator IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+        <Button Text="Add Subject"
+                Clicked="OnAddSubjectClicked"
+                VerticalOptions="End"
+                HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>
